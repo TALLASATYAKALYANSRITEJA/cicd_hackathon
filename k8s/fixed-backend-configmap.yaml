@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: travel-backend-config
+  namespace: travel-app
+  labels:
+    app.kubernetes.io/name: travel-booking
+    app.kubernetes.io/component: backend
+data:
+  SPRING_DATASOURCE_URL: jdbc:mysql://travel-mysql:3306/tours_travel_system?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+  SPRING_DATASOURCE_USERNAME: travel_user
+  SPRING_DATASOURCE_PASSWORD: travel_pass
+  SPRING_JPA_HIBERNATE_DDL_AUTO: update
+  SERVER_PORT: "8080"
+  COM_TOURSANDTRAVEL_IMAGE_FOLDER_PATH: /app/images

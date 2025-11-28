@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: travel-app
+  namespace: travel-app
+  labels:
+    app.kubernetes.io/name: travel-booking
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: travel.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: travel-frontend
+                port:
+                  number: 80
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: travel-backend
+                port:
+                  number: 8080
+
